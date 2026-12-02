@@ -1,0 +1,2 @@
+import{plant,water,endDay,harvest,buyUpgrade}from'./world.js';
+export function selftest(s){let before=s.coins;s.title=false;s.seeds[0]=3;plant(s,0,0);water(s,0);endDay(s);water(s,0);endDay(s);s.beds[0].stage=3;harvest(s,0);let afterHarvest=s.coins;let bought=buyUpgrade(s,0);let result=s.harvest[0]===1&&bought&&afterHarvest>before?'SELFTEST PASS':'SELFTEST FAIL: loop did not complete';let out=document.querySelector('#selftest-result');out.textContent=`${result} · coins ${before}→${s.coins} · harvest ${s.harvest[0]}`;document.title=out.textContent;return result}

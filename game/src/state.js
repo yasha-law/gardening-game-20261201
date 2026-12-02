@@ -1,0 +1,3 @@
+import {CROPS,SEASONS} from './config.js';import{seeded}from'./random.js';
+export function createState(seed=20261201){let rng=seeded(seed);return{seed,rng,season:0,day:1,year:1,coins:40,xp:0,level:1,tool:'can',selected:0,beds:Array.from({length:12},(_,i)=>({id:i,crop:null,stage:0,water:0,dry:0,wilt:false})),seeds:[5,3,3,0,0,0],harvest:Array(6).fill(0),earned:0,weather:rng()<.24?'Rain':'Fair',upgrades:{beds:0,can:false,sprinkler:false,greenhouse:false},quests:[{crop:0,goal:6,done:0,reward:28},{crop:1,goal:4,done:0,reward:25},{crop:2,goal:3,done:0,reward:24}],completed:'',effects:[],notice:'Welcome to Sunpatch!',title:true,muted:false,summary:'',tick:0}}
+export const cropFor=b=>b.crop==null?null:CROPS[b.crop];export const seasonName=s=>SEASONS[s];

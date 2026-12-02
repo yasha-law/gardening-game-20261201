@@ -1,0 +1,2 @@
+import{createState}from'./state.js';import{draw}from'./render.js';import{attachInput}from'./input.js';import{preset}from'./shots.js';import{selftest}from'./selftest.js';
+const params=new URLSearchParams(location.search),s=createState(Number(params.get('seed')||20261201));if(params.has('shot'))preset(s,params.get('shot'));let paint=()=>draw(s);attachInput(s,paint);if(params.get('selftest')==='1')selftest(s);function loop(){s.tick++;paint();requestAnimationFrame(loop)}loop();
